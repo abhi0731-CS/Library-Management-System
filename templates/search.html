@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Search a Book You want</h2>
+<form method="GET" style="display: flex; gap: 10px; margin-bottom: 20px;">
+    <input type="text" name="query" placeholder="Type keyword or spelling-mistake (e.g. pythn beginner)..." value="{{ raw_keyword }}" style="flex: 1; padding: 10px; border-radius:4px; border:1px solid #ccc;">
+    <button type="submit" class="btn">Search</button>
+</form>
+
+{% if raw_keyword %}
+    <h3>Results for "{{ raw_keyword }}" (Ordered by Match Quality):</h3>
+    {% if books %}
+        <table>
+            <tr><th>ID</th><th>Title</th><th>Author</th><th>Category</th><th>Publisher</th><th>ISBN</th><th>Qty</th><th>Shelf</th></tr>
+            {% for book in books %}
+            <tr><td>{{ book[0] }}</td><td><strong>{{ book[1] }}</strong></td><td>{{ book[2] }}</td><td>{{ book[3] }}</td><td>{{ book[4] }}</td><td>{{ book[5] }}</td><td>{{ book[6] }}</td><td>{{ book[7] }}</td></tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No matching items matched your search text.</p>
+    {% endif %}
+{% endif %}
+{% endblock %}

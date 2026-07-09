@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Manage Existing Profile</h2>
+<form method="GET" style="display: flex; gap: 10px; margin-bottom: 30px;">
+    <input type="number" name="book_id" placeholder="Enter target Book ID..." value="{{ book_id or '' }}" style="padding: 10px; width: 200px;">
+    <button type="submit" class="btn">Locate Book</button>
+</form>
+
+{% if book %}
+    <div style="background: #f8f9fa; padding: 20px; border-left: 4px solid #3498db; margin-bottom: 20px;">
+        <h3>Selected Book Profile:</h3>
+        <p><strong>Title:</strong> {{ book[1] }} | <strong>Author:</strong> {{ book[2] }} | <strong>Current Qty:</strong> {{ book[6] }}</p>
+    </div>
+    
+    <form method="POST" style="margin-bottom: 15px;">
+        <input type="hidden" name="book_id" value="{{ book[0] }}">
+        <div class="form-group" style="max-width: 300px;">
+            <label>Update System Quantity</label>
+            <input type="number" name="quantity" value="{{ book[6] }}">
+        </div>
+        <button type="submit" name="action" value="update" class="btn">Update Quantity</button>
+    </form>
+    
+    <form method="POST" onsubmit="return confirm('Are you completely sure you want to drop this book item record?');">
+        <input type="hidden" name="book_id" value="{{ book[0] }}">
+        <button type="submit" name="action" value="delete" class="btn btn-danger">Delete the Book</button>
+    </form>
+{% endif %}
+{% endblock %}
